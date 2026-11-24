@@ -1,3 +1,4 @@
+
 # Smart Calculator
 
 A simple calculator written in Python.
@@ -16,3 +17,6 @@ A simple calculator written in Python.
 ## How to run
 
 python3 calculator.py
+=======
+# smart-calculator
+
