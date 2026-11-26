@@ -7,19 +7,26 @@ while True:
     print("2. Subtraction")
     print("3. Multiplication")
     print("4. Division")
-    print("5. Exit")
+    print("5. Power")
+    print("6. Square Root")
+    print("7. Percentage")
+    print("8. Exit")
 
     choice = input("Choose operation: ")
 
-    if choice == "5":
+    if choice == "8":
         print("Goodbye!")
         break
 
-    elif choice in ["1", "2", "3", "4"]:
+    elif choice in ["1", "2", "3", "4", "5", "6", "7"]:
 
         try:
-            num1 = float(input("Enter first number: "))
-            num2 = float(input("Enter second number: "))
+            if choice == "6":
+                num1 = float(input("Enter number: "))
+                num2 = None
+            else:
+                num1 = float(input("Enter first number: "))
+                num2 = float(input("Enter second number: "))
 
         except ValueError:
             print("Please enter valid numbers!")
@@ -38,8 +45,19 @@ while True:
             if num2 == 0:
                 print("Cannot divide by zero!")
                 continue
-
             result = num1 / num2
+
+        elif choice == "5":
+            result = num1 ** num2
+
+        elif choice == "6":
+            if num1 < 0:
+                print("Cannot calculate square root of a negative number!")
+                continue
+            result = num1 ** 0.5
+
+        elif choice == "7":
+            result = num1 * num2 / 100
 
         print("Result:", result)
 
