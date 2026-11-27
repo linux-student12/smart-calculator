@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Calculator</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #172033;
+            font-family: Arial, sans-serif;
+        }
+
+        .calculator {
+            width: 320px;
+            padding: 20px;
+            background: #243047;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px #0005;
+        }
+
+        h2 {
+            color: white;
+            text-align: center;
+        }
+
+        #display {
+            width: 100%;
+            height: 70px;
+            margin-bottom: 15px;
+            padding: 10px;
+            font-size: 30px;
+            text-align: right;
+            border: none;
+            border-radius: 10px;
+            background: #eaf0f7;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        button {
+            height: 55px;
+            border: none;
+            border-radius: 10px;
+            font-size: 20px;
+            cursor: pointer;
+            background: #dce5f0;
+        }
+
+        button:hover {
+            background: #ffffff;
+        }
+
+        .operator {
+            background: #f0a33b;
+            color: white;
+        }
+
+        .clear {
+            background: #e05252;
+            color: white;
+        }
+
+        .equal {
+            background: #35a875;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="calculator">
+
+        <h2>SMART CALCULATOR</h2>
+
+        <input type="text" id="display" value="0" readonly>
+
+        <div class="buttons">
+
+            <button class="clear" onclick="clearDisplay()">C</button>
+            <button onclick="deleteLast()">⌫</button>
+            <button class="operator" onclick="chooseOperator('%')">%</button>
+            <button class="operator" onclick="chooseOperator('/')">÷</button>
+
+            <button onclick="appendNumber('7')">7</button>
+            <button onclick="appendNumber('8')">8</button>
+            <button onclick="appendNumber('9')">9</button>
+            <button class="operator" onclick="chooseOperator('*')">×</button>
+
+            <button onclick="appendNumber('4')">4</button>
+            <button onclick="appendNumber('5')">5</button>
+            <button onclick="appendNumber('6')">6</button>
+            <button class="operator" onclick="chooseOperator('-')">−</button>
+
+            <button onclick="appendNumber('1')">1</button>
+            <button onclick="appendNumber('2')">2</button>
+            <button onclick="appendNumber('3')">3</button>
+            <button class="operator" onclick="chooseOperator('+')">+</button>
+
+            <button onclick="appendNumber('0')">0</button>
+            <button onclick="appendNumber('.')">.</button>
+            <button class="equal" onclick="calculate()">=</button>
+            <button class="operator" onclick="squareRoot()">√</button>
+
+        </div>
+    </div>
+
+    <script>
+        const display = document.getElementById("display");
+
+        let firstNumber = null;
+        let operator = null;
+        let waitingForSecondNumber = false;
+
+        function appendNumber(number) {
+
+            if (display.value === "Error") {
+                display.value = "0";
+            }
+
+            if (waitingForSecondNumber) {
+                display.value = number === "." ? "0." : number;
+                waitingForSecondNumber = false;
+                return;
+            }
+
+            if (number === "." && display.value.includes(".")) {
+                return;
+            }
+
+            if (display.value === "0" && number !== ".") {
+                display.value = number;
+            } else {
+                display.value += number;
+            }
+        }
+
+        function chooseOperator(selectedOperator) {
+            if (display.value === "Error") return;
+
+            firstNumber = Number(display.value);
+            operator = selectedOperator;
+            waitingForSecondNumber = true;
+        }
+
+        function calculate() {
+
+            if (firstNumber === null || operator === null) return;
+
+            const secondNumber = Number(display.value);
+            let result;
+
+            switch (operator) {
+
+                case "+":
+                    result = firstNumber + secondNumber;
+                    break;
+
+                case "-":
+                    result = firstNumber - secondNumber;
+                    break;
+
+                case "*":
+                    result = firstNumber * secondNumber;
+                    break;
+
+                case "/":
+                    if (secondNumber === 0) {
+                        display.value = "Error";
+                        firstNumber = null;
+                        operator = null;
+                        waitingForSecondNumber = true;
+                        return;
+                    }
+                    result = firstNumber / secondNumber;
+                    break;
+
+                case "%":
+                    result = firstNumber * secondNumber / 100;
+                    break;
+            }
+
+            display.value = String(Number(result.toFixed(10)));
+            firstNumber = null;
+            operator = null;
+            waitingForSecondNumber = true;
+        }
+
+        function clearDisplay() {
+            display.value = "0";
+            firstNumber = null;
+            operator = null;
+            waitingForSecondNumber = false;
+        }
+
+        function deleteLast() {
+            if (display.value === "Error") {
+                clearDisplay();
+                return;
+            }
+
+            if (waitingForSecondNumber) return;
+
+            display.value = display.value.length > 1
+                ? display.value.slice(0, -1)
+                : "0";
+        }
+
+        function squareRoot() {
+            const number = Number(display.value);
+
+            if (number < 0) {
+                display.value = "Error";
+                return;
+            }
+
+            display.value = String(Number(Math.sqrt(number).toFixed(10)));
+            waitingForSecondNumber = true;
+        }
+    </script>
+
+</body>
+</html>
