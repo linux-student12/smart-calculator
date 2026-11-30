@@ -1,4 +1,4 @@
-qscqwdc
+cdcdw
 history = []
 
 print("===== SMART CALCULATOR =====")
