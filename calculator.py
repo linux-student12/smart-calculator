@@ -1,4 +1,4 @@
-
+#$fggf
 print("SMART CALCULATOR")
 
 while True:
