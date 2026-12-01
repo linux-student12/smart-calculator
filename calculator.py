@@ -1,7 +1,7 @@
 #cdcdw
 history = []
 
-print("===== SMART CALCULATOR =====")
+print("SMART CALCULATOR")
 
 while True:
 
@@ -22,7 +22,7 @@ while True:
         break
 
     elif choice == "8":
-        print("\n===== CALCULATION HISTORY =====")
+        print("\nCALCULATION HISTORY")
 
         if len(history) == 0:
             print("No calculations yet!")
