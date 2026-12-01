@@ -1,4 +1,3 @@
-W#Ohgfdghd
 history = []
 
 print("SMART CALCULATOR")
