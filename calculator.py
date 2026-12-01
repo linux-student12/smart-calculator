@@ -1,4 +1,4 @@
-#cdcdw
+#Ohgfdghd
 history = []
 
 print("SMART CALCULATOR")
