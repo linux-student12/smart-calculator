@@ -1,5 +1,5 @@
 
-print("===== SMART CALCULATOR =====")
+print("SMART CALCULATOR")
 
 while True:
 
